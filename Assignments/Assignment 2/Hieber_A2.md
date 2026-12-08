@@ -18,6 +18,7 @@ for (i in 1:1000){
 }
 ````
 I added in the ````exactly[i] <- (sums == 7)````, ````less[i] <- (sums < 7)````, and ````more[i] <- (sums > 7)```` to save when the dice landed to exactly 7, less than 7, and more than 7, which I will use for the next part. 
+
 * B. Using what I got above, to calculate the probability of the dice adding to exactly 7, less than 7, and more than 7, I used the following code and then handheld calculations...
 ````
 sum(less == TRUE)
@@ -30,7 +31,8 @@ sum (more == TRUE)
 #equals 403/1000 = 0.403
 ````
 I used the function ````sum(_____ = TRUE)```` to see how many times each value type was true, aka how many times that was the result. From there I simply divided the number by 1000, to get a decimal percent point. 
-*C To check the probability that my friend's winning streak was due to chance if they were using a fair die, I used the simple calculations below...
+
+* C. To check the probability that my friend's winning streak was due to chance if they were using a fair die, I used the simple calculations below...
 ````
 # 0.441 x 0.0441 x 0.441 x 0.156 x 0.156
 ````
@@ -40,7 +42,7 @@ My answer ended up being ~ 0.0021, which is super small, indicating that there w
 
 ## 2. Calculating final grades
 Before beginning I made sure I was in the correct directory using ````cd```` and then I set up grades, ````grades <- read.csv("2214_Grades_sim.csv", sep = ",")````
-*A. For the first section I tested out how I was going to write my function using student one as a test. I created the following code...
+* A. For the first section I tested out how I was going to write my function using student one as a test. I created the following code...
 ````
 #student 1's total practical scores added up and then the mean
 stud_1_prac <- as.numeric(grades[1,2:12])
@@ -79,7 +81,7 @@ print(final_grade)
 ````
 From here I worked on turning this into a function, which you can see I applied to the loop below...
 
-*B To create a function and loop that could apply to the whole table I used the following code...
+* B. To create a function and loop that could apply to the whole table I used the following code...
 ````
 all_grades <- c()
 
@@ -112,7 +114,7 @@ all_grades[i] <- print(final_grade)
 })
 ````
 This is basically the same setup as what I did with student 1, except now the 1 from student 1 is replaced by i so it can act as any of the students 1 through 16. Additionally, at the beginning I set up an empty vector so that all results could be saved at the end. This function ends up printing out all the grades in their number form. ````system.time```` is included in this function, but that's for later questions. 
-*C For this part I took the ideas from above, but used vectorization instead....
+* C. For this part I took the ideas from above, but used vectorization instead....
 ````
 vectorization_stud <- grades$Student
 
@@ -140,3 +142,38 @@ vec_grades <- (vec_prac_grade_1 * 0.4) + (vec_stud_1_assignment * 0.15) +(vec_st
 For this section I calculated the final grade a little bit differently. Rather than calculating the project total grade, and then final grade, I just took the actual percents each part of the project was and put that into a full equation for the final grade. I still got all the same grades! Here I didn't need a for loop, since I had created vectors and the vectorization_stud which had the Student numbers in it. 
 
 I checked the time it took for both my for loop and vectorization methods and found that it took 0.03 seconds with the for loop and 0.01 seconds with vectorization, making it slightly faster. In this case it's not a large difference, but I could imagine when running a lot of code or dealing with a lot of data, it could make a noticeable difference. 
+
+*D. To turn all these number grades into actual letter grades I created the following loop, which just loops through each number grade, and checks which letter grade it matches up with using if and else if...
+````
+for (x in c(all_grades)){
+  if (x > 0 & x < 60){
+    print("F")
+  } else if (x > 60 & x < 63){
+    print ("D-")
+  } else if (x > 63 & x < 67){
+    prin("D")
+  } else if (x > 67 & x < 70){
+    print("D+")
+  } else if (x > 70 & x < 73){
+    print("C-")
+  } else if (x > 73 & x < 77){
+    print("C")
+  } else if (x > 77 & x < 80){
+    print("C+")
+  } else if (x > 80 & x < 83){
+    print("B-")
+  } else if (x > 83 & x < 87){
+    print("B")
+  } else if (x > 87 & x < 90){
+    print("B+")
+  } else if (x > 90 & x < 93){
+    print("A-")
+  } else if (x > 93 & x < 100){
+    print("A")
+  }
+}
+````
+The grades are given by what their number grade is greater than and less than, and then their letter grade is printed out. 
+
+## 
+
