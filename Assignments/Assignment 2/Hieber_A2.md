@@ -195,7 +195,7 @@ for i var in `head -n 10 SampleList.txt`;
   download_clean_qc.sh
 done
 ````
-Then once discussing in office hours, we noticed that my variables were wrong, I should have been using i in .... and sample=$i. The for i saves each of the samples in the long list as i, and then when we put sample=$i, we're telling our script that each i is the sample, which the script needs. This code looks like this...
+Then once discussing, we noticed that my variables were wrong, I should have been using i in .... and sample=$i. The for i saves each of the samples in the long list as i, and then when we put sample=$i, we're telling our script that each i is the sample, which the script needs. This code looks like this...
 ````
 for i in `cat SampleList.txt`;
   do
@@ -203,3 +203,10 @@ for i in `cat SampleList.txt`;
   download_clean_qc.sh
 done
 ````
+Previously, even earlier I had actually been trying...
+````
+--export sample=$i
+````
+but I was still getting error messages but it was likely for other reasons, since that was the correct assignment. 
+
+All my files are now found in my folder within the BIOL2214 folder. 
