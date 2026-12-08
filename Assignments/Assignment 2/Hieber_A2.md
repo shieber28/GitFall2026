@@ -195,4 +195,11 @@ for i var in `head -n 10 SampleList.txt`;
   download_clean_qc.sh
 done
 ````
-  
+Then once discussing in office hours, we noticed that my variables were wrong, I should have been using i in .... and sample=$i. The for i saves each of the samples in the long list as i, and then when we put sample=$i, we're telling our script that each i is the sample, which the script needs. This code looks like this...
+````
+for i in `cat SampleList.txt`;
+  do
+  sbatch --account=biol2214 --time=0:5:00 --cpus-per-task=2 --mem=8GB --export sample=$i
+  download_clean_qc.sh
+done
+````
