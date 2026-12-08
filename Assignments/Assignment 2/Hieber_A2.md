@@ -184,7 +184,7 @@ The grades are given by what their number grade is greater than and less than, a
 
 * B. I used ````mkdir```` while in the same folder to create a folder within that folder with my name on it, where I could do my work. Then I used ````cd```` to get into this folder.
 
-* C To start I copied over the files that were in the BIOL2214 folder into my folder using ````cp````, where I gave the path to the file I wanted to copy, and then the path to my folder where I wanted it copied to.
+* C. To start I copied over the files that were in the BIOL2214 folder into my folder using ````cp````, where I gave the path to the file I wanted to copy, and then the path to my folder where I wanted it copied to.
 
 From here I continued to try lot's of different code types and got the closest with the following code...
 ````
