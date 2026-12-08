@@ -175,5 +175,24 @@ for (x in c(all_grades)){
 ````
 The grades are given by what their number grade is greater than and less than, and then their letter grade is printed out. 
 
-## 
+## 3. Parallelize that!
+* A. To begin logging into the ````Tinkercliffs```` cluster, I first opened up a Windows PowerShell terminal. On the terminal I typed in the ssh and tinkercliffs sign in. I used duo mobile to authenticate my login.
 
+  Then from there I used ````cd /scratch/marquezlab/BIOL2214/```` to get into the proper directory.
+
+  I used ````ls```` to see all the files in the folder. And also used ```` less SampleList.txt````     and ````less download_clean_qc.sh```` to take a look at the files in the folder.
+
+* B. I used ````mkdir```` while in the same folder to create a folder within that folder with my name on it, where I could do my work. Then I used ````cd```` to get into this folder.
+
+* C To start I copied over the files that were in the BIOL2214 folder into my folder using ````cp````, where I gave the path to the file I wanted to copy, and then the path to my folder where I wanted it copied to.
+
+From here I continued to try lot's of different code types and got the closest with the following code...
+````
+for i var in `head -n 10 SampleList.txt`;
+  do
+  sbatch --account=biol2214--time=0:5:00--cpus-per-task=2--mem=8GB
+  --export="$var=value"
+  download_clean_qc.sh
+done
+````
+  
