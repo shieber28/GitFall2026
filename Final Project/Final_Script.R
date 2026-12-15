@@ -4,7 +4,7 @@
 setwd()
 
 #READ IN FILES LISTED IN GITHUB
-measles_US <- read.csv("", sep = ",")
+measles_US <- read.csv("#FILE HERE", sep = ",")
 
 #RUN FUNCTION TO ZOOM INTO SPECIFIC TIME FRAME
 chop_pt_2 <- function(df, start_year, end_year){
